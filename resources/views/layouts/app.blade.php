@@ -74,5 +74,6 @@
     </div>
     <div class="h-1 bg-gradient-to-r from-[#a36b3d] via-[#e3c18d] to-[#a36b3d]"></div>
 </footer>
+    @include('partials.asisten')
 </body>
 </html>

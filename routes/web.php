@@ -23,6 +23,14 @@ Route::get('/sesi/{session}', [SessionController::class, 'show'])->name('session
 Route::get('/verifikasi/{code}', [OrderController::class, 'verify'])->name('certificate.verify');
 Route::get('/foto/{path}', FotoController::class)->where('path', '.*')->name('foto');
 
+Route::post('/asisten', \App\Http\Controllers\AssistantController::class)->middleware('throttle:8,1')->name('assistant');
+
+Route::post('/ai/isi-otomatis', [\App\Http\Controllers\AiToolsController::class, 'autofill'])->middleware(['auth', 'role:artist', 'throttle:8,1'])->name('ai.autofill');
+Route::post('/ai/nilai/{artwork}', [\App\Http\Controllers\AiToolsController::class, 'review'])->middleware(['auth', 'role:curator', 'throttle:8,1'])->name('ai.review');
+
+Route::post('/ai/sesi', [\App\Http\Controllers\AiToolsController::class, 'session'])->middleware(['auth', 'role:curator', 'throttle:8,1'])->name('ai.session');
+Route::post('/ai/admin', [\App\Http\Controllers\AiToolsController::class, 'admin'])->middleware(['auth', 'role:admin', 'throttle:8,1'])->name('ai.admin');
+
 // Webhook payment gateway (tanpa CSRF; diamankan tanda tangan HMAC)
 Route::post('/webhook/payment', [GatewayController::class, 'webhook'])->name('webhook.payment');
 
@@ -58,6 +66,7 @@ Route::prefix('seniman')->name('artist.')->middleware(['auth', 'role:artist'])->
     Route::get('/karya', [ArtworkController::class, 'index'])->name('artworks.index');
     Route::get('/karya/baru', [ArtworkController::class, 'create'])->name('artworks.create');
     Route::post('/karya', [ArtworkController::class, 'store'])->name('artworks.store');
+    Route::post('/karya/deskripsi-ai', \App\Http\Controllers\Artist\AiController::class)->middleware('throttle:10,1')->name('artworks.ai');
     Route::get('/pendapatan', [ArtworkController::class, 'earnings'])->name('earnings');
 });
 
