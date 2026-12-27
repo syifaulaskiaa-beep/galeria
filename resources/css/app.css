@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@import "./galeria-halaman.css";
+
+@source "../views";
+
+@theme {
+    --font-display: "Playfair Display", Georgia, serif;
+    --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    --color-cream: #fbf3eb;
+    --color-sand: #f0e2d4;
+    --color-ink: #2b211f;
+    --color-muted: #806e65;
+    --color-line: #e8d7ca;
+    --color-gold: #bd9252;
+    --color-forest: #34443a;
+    --color-wine: #781b2b;
+}
+
+@layer base {
+    :root { color-scheme: light; }
+    html { scroll-behavior: smooth; }
+    body { @apply bg-cream font-sans text-ink antialiased; }
+    h1, h2, h3 { @apply font-display; }
+    ::selection { background: #ead2b2; color: #4b1720; }
+}
+
+@layer components {
+    .btn { @apply inline-flex items-center justify-center gap-2 rounded-full border border-wine bg-wine px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(91,20,34,.16)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#5e1422] disabled:cursor-not-allowed disabled:opacity-50; }
+    .btn-light { @apply border-cream bg-cream text-wine shadow-none hover:bg-white; }
+    .btn-outline { @apply border-wine bg-transparent text-wine shadow-none hover:bg-wine hover:text-white; }
+    .field { @apply w-full rounded-xl border border-line bg-white/90 px-4 py-3 text-sm text-ink outline-none transition placeholder:text-[#aa9990] focus:border-gold focus:ring-2 focus:ring-[#bd9252]/15; }
+    .label { @apply mb-1.5 block text-xs font-bold uppercase tracking-[.13em] text-muted; }
+    .card { @apply rounded-2xl border border-[#eadbce] bg-white p-6 shadow-[0_10px_30px_rgba(79,43,31,.08)]; }
+    .chip { @apply inline-flex items-center rounded-full bg-wine px-3 py-1 text-[11px] font-bold tracking-wide text-white; }
+    .arch { @apply overflow-hidden border-[3px] border-gold shadow-[0_10px_22px_rgba(60,40,20,.18)]; border-radius: 999px 999px 14px 14px; }
+    .site-header { background: rgba(251,243,235,.96); backdrop-filter: blur(16px); }
+    .hero-gallery { background-image: linear-gradient(90deg, rgba(35,16,15,.91) 0%, rgba(49,22,18,.78) 35%, rgba(49,22,18,.16) 72%, rgba(49,22,18,.08) 100%), url('../images/galeria-hero.png'); background-size: cover; background-position: center 48%; }
+    .hero-panel { background: linear-gradient(145deg, rgba(255,248,240,.96), rgba(246,229,211,.92)); box-shadow: 0 18px 55px rgba(30,12,12,.2); }
+    .section-kicker { @apply text-[10px] font-bold uppercase tracking-[.32em] text-wine; }
+    .feature-strip { background: linear-gradient(105deg, #761a2a, #8d2637 52%, #641523); }
+    .footer-galeria { background: linear-gradient(110deg, #57121e, #761a2a 55%, #4a101a); }
+    .lot-card { @apply overflow-hidden rounded-2xl border border-[#ead8c9] bg-[#fffaf5] shadow-[0_8px_22px_rgba(77,39,27,.10)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_30px_rgba(77,39,27,.16)]; }
+}
+
+@media (max-width: 767px) {
+    .hero-gallery { background-position: 58% center; }
+}
+

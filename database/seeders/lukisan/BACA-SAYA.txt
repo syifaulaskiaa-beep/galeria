@@ -1,0 +1,5 @@
+Taruh gambar lukisan (jpg/png/webp) di folder ini.
+Nama file bebas, mis. lukisan-01.jpg sampai lukisan-20.jpg.
+
+Cara 1 (data tetap): php artisan galeria:pasang-gambar
+Cara 2 (data diisi ulang dari nol): php artisan migrate:fresh --seed
